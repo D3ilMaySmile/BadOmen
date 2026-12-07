@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  --omen-accent: #ff1e3c;
+  --omen-accent-rgb: 255, 30, 60;
+  --omen-bg: #0e1014;
+  --omen-panel: #161920;
+  --omen-elevated: #1c2029;
+  --omen-border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: #0e1014;
+  color: #f4f4f5;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft calm matte surface elevation */
+.calm-card {
+  background-color: #161920;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1rem;
+}
+
+/* Subtle dot/grid background only where needed */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 30, 60, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom slim scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1014;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #252934;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1e3c;
+}
+
+/* Custom range inputs */
+input[type="range"] {
+  accent-color: var(--omen-accent);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--omen-accent);
+}

@@ -1,0 +1,49 @@
+[package]
+name = "bad-omen"
+version = "0.1.0"
+description = "Clean, keyboard-first hardware control center and universal RGB studio"
+authors = ["BAD OMEN Contributors"]
+edition = "2021"
+
+[lib]
+name = "bad_omen_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "macros"] }
+thiserror = "2"
+sysinfo = "0.33"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+hidapi = "2.6"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Services",
+    "Win32_System_SystemInformation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_WinRT",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+    "Devices_Lights",
+    "Devices_Enumeration",
+    "UI",
+    "Foundation",
+    "Foundation_Collections",
+] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true

@@ -1,0 +1,18 @@
+BAD OMEN — Windows Distribution Package
+==========================================
+
+Two ways to run on this laptop or ANY other Windows 10/11 laptop:
+
+1. Installer (Recommended for sharing / installing on any laptop)
+   Run: BAD OMEN_0.1.0_x64-setup.exe
+   - Automatically checks/installs Microsoft WebView2 Runtime if missing.
+   - Installs BAD OMEN, creates Start Menu & Desktop shortcuts, and registers clean uninstaller.
+
+2. Portable Zero-Install Run (USB / Direct Launch)
+   Keep `bad-omen.exe` and `WebView2Loader.dll` together in the same folder and double-click `bad-omen.exe`.
+   - Zero Node.js or Rust dependencies needed.
+   - Works universally on Windows 10/11 laptops & external keyboards:
+     * Universal Keyboard RGB priority chain: Windows 11 Dynamic Lighting (LampArray) -> HP OMEN WMI/HID -> OpenRGB SDK / QMK VIA -> Safe Preview Mode.
+     * Win32 battery, RAM, CPU clocks, display refresh rate switching (2.5K 180Hz), foreground .exe Auto-Profiles, and 0.5ms high-res timer.
+     * System-wide global hotkeys (Ctrl+Alt+1/2/3, Ctrl+Alt+L, Ctrl+Alt+Up/Down, Ctrl+Alt+B, Ctrl+Alt+O) and Command Palette (Ctrl+K).
+   - Settings, custom painted keys, curves, and rebound hotkeys persist under `%APPDATA%\BAD_OMEN\ui_state_v3.json`.

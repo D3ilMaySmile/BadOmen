@@ -1,0 +1,15 @@
+# Dependencies & Build Caches
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# Temporary / Lock Artifacts
+dist-windows/*.old
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+.env
+.env.*
